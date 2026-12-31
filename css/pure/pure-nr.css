@@ -1,5 +1,5 @@
 /*!
-Pure v3.1.0
+Pure v3.2.0
 Copyright 2013 Yahoo!
 Licensed under the BSD License.
 https://github.com/pure-css/pure/blob/main/LICENSE
@@ -359,7 +359,7 @@ template {
   display: none;
 }
 
-/*csslint important:false*/
+/*csslint important:false, known-properties:false*/
 
 /* ==========================================================================
    Pure Base Extras
@@ -375,11 +375,18 @@ html {
 
 /**
  * Always hide an element when it has the `hidden` HTML attribute.
+ * `hidden="until-found"` is left to the browser, which hides it with
+ * `content-visibility` so find-in-page can still reveal it.
  */
 
 .hidden,
-[hidden] {
+[hidden]:not([hidden="until-found"]) {
     display: none !important;
+}
+
+/* Undo Normalize.css's `[hidden] { display: none; }` for `until-found`. */
+[hidden="until-found"] {
+    display: revert;
 }
 
 /**
@@ -627,8 +634,6 @@ html {
     text-rendering: auto;
 }
 
-/*csslint outline-none:false*/
-
 .pure-button {
     font-family: inherit;
     font-size: 100%;
@@ -645,8 +650,9 @@ html {
 .pure-button:focus {
     background-image: linear-gradient(transparent, rgba(0,0,0, 0.05) 40%, rgba(0,0,0, 0.10));
 }
-.pure-button:focus {
-    outline: 0;
+.pure-button:focus-visible {
+    outline: 2px solid #005FCC;
+    outline-offset: 2px;
 }
 .pure-button-active,
 .pure-button:active {
@@ -685,6 +691,12 @@ a.pure-button-selected {
     border-radius: 0;
     border-right: 1px solid rgba(0, 0, 0, 0.2);
 
+}
+
+/* Keep the next button from covering the focus outline. */
+.pure-button-group .pure-button:focus-visible {
+    position: relative;
+    z-index: 1;
 }
 
 .pure-button-group .pure-button:first-child {
@@ -786,6 +798,40 @@ since IE8 won't execute CSS that contains a CSS3 selector.
     outline: thin solid #129FEA;
     outline: 1px auto #129FEA;
 }
+
+/* Style the file input's button like a `.pure-button`. */
+.pure-form input[type="file"]::file-selector-button {
+    display: inline-block;
+    line-height: normal;
+    white-space: nowrap;
+    vertical-align: middle;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 100%;
+    padding: 0.5em 1em;
+    margin-right: 0.5em;
+    color: rgba(0, 0, 0, 0.80);
+    border: none rgba(0, 0, 0, 0);
+    background-color: #E6E6E6;
+    border-radius: 2px;
+}
+.pure-form input[type="file"]:hover::file-selector-button,
+.pure-form input[type="file"]:focus::file-selector-button {
+    background-image: linear-gradient(transparent, rgba(0,0,0, 0.05) 40%, rgba(0,0,0, 0.10));
+}
+.pure-form input[type="file"]:active::file-selector-button {
+    box-shadow: 0 0 0 1px rgba(0,0,0, 0.15) inset, 0 0 6px rgba(0,0,0, 0.20) inset;
+    border-color: #000;
+}
+.pure-form input[type="file"][disabled]::file-selector-button {
+    background-image: none;
+    opacity: 0.40;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
 .pure-form .pure-checkbox,
 .pure-form .pure-radio {
     margin: 0.5em 0;
@@ -847,7 +893,8 @@ since IE8 won't execute CSS that contains a CSS3 selector.
     border: 1px solid #ccc;
     background-color: white;
 }
-.pure-form select[multiple] {
+.pure-form select[multiple],
+.pure-form select[size]:not([size="1"]) {
     height: auto;
 }
 .pure-form label {

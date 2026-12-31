@@ -14,8 +14,8 @@ From the jsDelivr CDN, in `<head>`, before your own stylesheets:
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.1.0/build/pure-min.css" integrity="sha384-kj0X2NG2KHBie8Tq8fH1kxnyWM9XsXQpq7XdwbKmFKjwwaXGKBlB2Klu3VOltSFx" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.1.0/build/grids-responsive-min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.2.0/build/pure-min.css" integrity="sha384-PgUfOQQRt3qEMUDQMXbvFgs5m2kzKChRdILQTILN1QnEqbDBMEbD2dKMhQPMXmMt" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.2.0/build/grids-responsive-min.css">
 ```
 
 `grids-responsive.css` is a separate file. `pure.css` does not include it, so load both to use responsive grid classes such as `pure-u-md-1-2`.

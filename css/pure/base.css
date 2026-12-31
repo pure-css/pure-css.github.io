@@ -1,5 +1,5 @@
 /*!
-Pure v3.1.0
+Pure v3.2.0
 Copyright 2013 Yahoo!
 Licensed under the BSD License.
 https://github.com/pure-css/pure/blob/main/LICENSE
@@ -359,7 +359,7 @@ template {
   display: none;
 }
 
-/*csslint important:false*/
+/*csslint important:false, known-properties:false*/
 
 /* ==========================================================================
    Pure Base Extras
@@ -375,11 +375,18 @@ html {
 
 /**
  * Always hide an element when it has the `hidden` HTML attribute.
+ * `hidden="until-found"` is left to the browser, which hides it with
+ * `content-visibility` so find-in-page can still reveal it.
  */
 
 .hidden,
-[hidden] {
+[hidden]:not([hidden="until-found"]) {
     display: none !important;
+}
+
+/* Undo Normalize.css's `[hidden] { display: none; }` for `until-found`. */
+[hidden="until-found"] {
+    display: revert;
 }
 
 /**
